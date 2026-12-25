@@ -10,7 +10,7 @@ It is designed to force completion, not inspiration.
 
 Songforge is a web-based ritual that imposes:
 - mandatory creative constraints
-- a fixed 60-minute session
+- a session of 60 minutes at most
 - a final, non-negotiable export
 
 Each session ends with a session log.
@@ -41,9 +41,9 @@ If you are looking for comfort or flexibility, this tool will be frustrating.
 2. You receive a mandatory structure constraint.
 3. You choose between rhythm or texture, then accept a constraint.
 4. You receive a mandatory chaos malediction.
-5. You work for exactly 60 minutes.
+5. You work for up to 60 minutes. If the piece is done sooner, press Finished: it is final.
 6. You export whatever exists at the end.
-7. A session log is generated.
+7. A session log is generated, with the real duration.
 
 That is all.
 
@@ -64,7 +64,10 @@ They are here to remove excuses.
 
 ## Technical notes
 
-- This project is intentionally simple.
+- This project is intentionally simple: one HTML file.
+- Available in English and French.
+- Cards that contradict each other are never drawn together.
+- The timer follows the real clock, and reloading the page resumes the ritual with the same cards.
 - No backend.
 - No account system.
 - No analytics visible to the user.
