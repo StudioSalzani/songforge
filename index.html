@@ -59,9 +59,44 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+}
+
 #app {
   width: 100%;
-  height: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ─── Language switch ────────────────────────────────── */
+.lang-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 10px 16px 0;
+}
+
+.lang-btn {
+  min-width: 40px;
+  padding: 8px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.lang-btn:hover { color: var(--text-primary); }
+
+.lang-btn[aria-pressed="true"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
 
 /* ─── Screen Base ────────────────────────────────────── */
@@ -69,8 +104,9 @@ body {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
+  overflow-y: auto;
   padding: 40px 24px;
   animation: fadeIn 400ms ease forwards;
 }
@@ -243,11 +279,6 @@ body {
 }
 
 /* Constraint card */
-
-
-
-}
-
 .card-title {
   font-family: var(--font-title);
   font-size: 1.5rem;
@@ -435,9 +466,13 @@ body {
   50%      { opacity: 0.7; }
 }
 
+.btn-finish {
+  max-width: 320px;
+}
+
 /* Constraints display during timer */
 .timer-constraints {
-  margin-top: 64px;
+  margin-top: 48px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -842,6 +877,10 @@ body {
 </style>
 </head>
 <body>
+  <nav class="lang-switch" aria-label="Language / Langue">
+    <button class="lang-btn" data-lang="en" lang="en" aria-label="English">EN</button>
+    <button class="lang-btn" data-lang="fr" lang="fr" aria-label="Français">FR</button>
+  </nav>
   <div id="app"></div>
 
   <!-- Inline JSON data -->
@@ -861,58 +900,504 @@ if (window.SONGFORGE_DEV_MODE) {
 
   <script id="data-strings" type="application/json">
 {
-  "app": {
-    "title": "Songforge",
-    "subtitle": "The Book of Maledictions"
+  "en": {
+    "app": {
+      "title": "Songforge",
+      "subtitle": "The Book of Maledictions",
+      "page_title": "Songforge — The Book of Maledictions"
+    },
+    "onboarding": {
+      "warning_header": "Warning",
+      "warning_text": "This is not an inspiration tool. You will be given three constraints. You cannot choose them. You cannot skip them. You cannot negotiate with them. You have sixty minutes. When the timer ends, the piece is final. There is no undo.",
+      "begin_button": "BEGIN THE RITUAL"
+    },
+    "draw": {
+      "structure_header": "I.",
+      "structure_label": "Structure",
+      "drawing_structure": "Drawing your structure…",
+      "accept_structure": "Accept",
+      "choice_header": "II.",
+      "choice_label": "Choose your second constraint",
+      "choose_rhythm": "Rhythm",
+      "choose_texture": "Texture",
+      "drawing_constraint": "Drawing…",
+      "accept_constraint": "Accept",
+      "chaos_header": "III.",
+      "chaos_label": "Chaos Malediction",
+      "drawing_chaos": "Drawing the malediction…",
+      "chaos_warning": "This cannot be skipped.",
+      "accept_chaos": "I understand. Accept.",
+      "legendary": "LEGENDARY"
+    },
+    "recap": {
+      "header": "Your constraints",
+      "constraint_structure": "Structure",
+      "constraint_rhythm": "Rhythm",
+      "constraint_texture": "Texture",
+      "constraint_chaos": "Chaos Malediction",
+      "begin_session": "BEGIN SESSION",
+      "constraint_chaos_short": "Chaos"
+    },
+    "timer": {
+      "label": "remaining",
+      "finish_button": "Finished",
+      "finish_confirm": "Sure? The piece is final."
+    },
+    "end": {
+      "header": "The ritual is complete.",
+      "session_log_label": "Session Log",
+      "friction_label": "How difficult was this session?",
+      "friction_sublabel": "Rate the friction, 1 to 10.",
+      "note_label": "One sentence. Optional.",
+      "note_placeholder": "…",
+      "download_button": "Download session log",
+      "copy_button": "Copy to clipboard",
+      "share_button": "Share ritual",
+      "download_success": "Log saved.",
+      "copy_success": "Copied to clipboard.",
+      "share_success": "Share text copied.",
+      "copy_unsupported": "Copy manually from the session log above.",
+      "new_button": "New ritual",
+      "share_text": "I completed a Songforge session.\n\n{duration}.\nMandatory constraints.\nForced export."
+    },
+    "log": {
+      "date": "Date",
+      "duration": "Duration",
+      "friction": "Friction",
+      "note": "Note",
+      "minute": "minute",
+      "minutes": "minutes",
+      "early": "finished early"
+    }
   },
-  "onboarding": {
-    "warning_header": "Warning",
-    "warning_text": "This is not an inspiration tool. You will be given three constraints. You cannot choose them. You cannot skip them. You cannot negotiate with them. You have sixty minutes. When the timer ends, the piece is final. There is no undo.",
-    "begin_button": "BEGIN THE RITUAL"
-  },
-  "draw": {
-    "structure_header": "I.",
-    "structure_label": "Structure",
-    "drawing_structure": "Drawing your structure\u2026",
-    "accept_structure": "Accept",
-    "choice_header": "II.",
-    "choice_label": "Choose your second constraint",
-    "choose_rhythm": "Rhythm",
-    "choose_texture": "Texture",
-    "drawing_constraint": "Drawing\u2026",
-    "accept_constraint": "Accept",
-    "chaos_header": "III.",
-    "chaos_label": "Chaos Malediction",
-    "drawing_chaos": "Drawing the malediction\u2026",
-    "chaos_warning": "This cannot be skipped.",
-    "accept_chaos": "I understand. Accept."
-  },
-  "recap": {
-    "header": "Your constraints",
-    "constraint_structure": "Structure",
-    "constraint_rhythm": "Rhythm",
-    "constraint_texture": "Texture",
-    "constraint_chaos": "Chaos Malediction",
-    "begin_session": "BEGIN SESSION"
-  },
-  "timer": {
-    "label": "remaining"
-  },
-  "end": {
-    "header": "The ritual is complete.",
-    "session_log_label": "Session Log",
-    "friction_label": "How difficult was this session?",
-    "friction_sublabel": "Rate the friction, 1 to 10.",
-    "note_label": "One sentence. Optional.",
-    "note_placeholder": "\u2026",
-    "download_button": "Download session log",
-    "copy_button": "Copy to clipboard",
-    "share_button": "Share ritual",
-    "download_success": "Log saved.",
-    "copy_success": "Copied to clipboard.",
-    "share_success": "Share text copied.",
-    "copy_unsupported": "Copy manually from the session log above."
+  "fr": {
+    "app": {
+      "title": "Songforge",
+      "subtitle": "Le Livre des Malédictions",
+      "page_title": "Songforge — Le Livre des Malédictions"
+    },
+    "onboarding": {
+      "warning_header": "Avertissement",
+      "warning_text": "Ceci n'est pas un outil d'inspiration. Vous allez recevoir trois contraintes. Vous ne pouvez pas les choisir. Vous ne pouvez pas les passer. Vous ne pouvez pas négocier avec elles. Vous avez soixante minutes. Quand le temps est écoulé, la pièce est définitive. Aucun retour en arrière.",
+      "begin_button": "COMMENCER LE RITUEL"
+    },
+    "draw": {
+      "structure_header": "I.",
+      "structure_label": "Structure",
+      "drawing_structure": "Tirage de votre structure…",
+      "accept_structure": "Accepter",
+      "choice_header": "II.",
+      "choice_label": "Choisissez votre deuxième contrainte",
+      "choose_rhythm": "Rythme",
+      "choose_texture": "Texture",
+      "drawing_constraint": "Tirage…",
+      "accept_constraint": "Accepter",
+      "chaos_header": "III.",
+      "chaos_label": "Malédiction du Chaos",
+      "drawing_chaos": "Tirage de la malédiction…",
+      "chaos_warning": "Impossible de passer cette carte.",
+      "accept_chaos": "Je comprends. J'accepte.",
+      "legendary": "LÉGENDAIRE"
+    },
+    "recap": {
+      "header": "Vos contraintes",
+      "constraint_structure": "Structure",
+      "constraint_rhythm": "Rythme",
+      "constraint_texture": "Texture",
+      "constraint_chaos": "Malédiction du Chaos",
+      "constraint_chaos_short": "Chaos",
+      "begin_session": "COMMENCER LA SÉANCE"
+    },
+    "timer": {
+      "label": "restantes",
+      "finish_button": "Terminé",
+      "finish_confirm": "Sûr ? La pièce sera définitive."
+    },
+    "end": {
+      "header": "Le rituel est accompli.",
+      "session_log_label": "Journal de séance",
+      "friction_label": "Quelle a été la difficulté de cette séance ?",
+      "friction_sublabel": "Notez la friction, de 1 à 10.",
+      "note_label": "Une phrase. Facultatif.",
+      "note_placeholder": "…",
+      "download_button": "Télécharger le journal",
+      "copy_button": "Copier le journal",
+      "share_button": "Partager le rituel",
+      "download_success": "Journal enregistré.",
+      "copy_success": "Journal copié.",
+      "share_success": "Texte de partage copié.",
+      "copy_unsupported": "Copiez le journal ci-dessus à la main.",
+      "new_button": "Nouveau rituel",
+      "share_text": "J'ai terminé une séance Songforge.\n\n{duration}.\nContraintes imposées.\nExport forcé."
+    },
+    "log": {
+      "date": "Date",
+      "duration": "Durée",
+      "friction": "Friction",
+      "note": "Note",
+      "minute": "minute",
+      "minutes": "minutes",
+      "early": "terminé en avance"
+    }
   }
+}
+  </script>
+  <!-- French card texts, by card id. English texts live in the pools below. -->
+  <script id="data-cards-fr" type="application/json">
+{
+  "struct_001": {
+    "title": "Le Palindrome",
+    "description": "La pièce doit se lire de la même façon à l'endroit et à l'envers dans le temps. Tout ce que vous construisez dans la première moitié, vous devez le déconstruire en ordre exactement inverse dans la seconde."
+  },
+  "struct_002": {
+    "title": "L'Arche",
+    "description": "Un seul crescendo continu jusqu'au milieu, puis un seul diminuendo continu. Aucun palier. Aucun retour. Seulement l'ascension, puis la descente."
+  },
+  "struct_003": {
+    "title": "La Spirale",
+    "description": "Chaque section répète le matériau de la précédente, avec exactement un élément en moins. La pièce s'achève sur une seule note tenue ou sur le silence."
+  },
+  "struct_004": {
+    "title": "Le Monolithe",
+    "description": "Aucune section. Aucune transition. Aucun développement. Une seule texture ininterrompue du début à la fin. Tout changement doit être imperceptible."
+  },
+  "struct_005": {
+    "title": "La Fracture",
+    "description": "La pièce est divisée en exactement trois mouvements, séparés par un silence complet. Chaque mouvement doit être plus court que le précédent."
+  },
+  "struct_006": {
+    "title": "La Boucle",
+    "description": "Choisissez une phrase de 8 mesures au maximum. Toute la pièce est construite sur la répétition de cette phrase. La variation n'est permise que par superposition, jamais par altération."
+  },
+  "struct_007": {
+    "title": "Le Déclin",
+    "description": "Commencez au maximum de densité et de complexité. Retirez un élément toutes les cinq minutes sans rien ajouter de nouveau. Terminez dans le silence."
+  },
+  "struct_008": {
+    "title": "Le Binaire",
+    "description": "Deux sections contrastées alternent strictement. A suit B, B suit A. Aucune zone hybride. Aucune transition progressive."
+  },
+  "struct_009": {
+    "title": "La Graine",
+    "description": "Les quatre premières mesures contiennent tout le matériau de la pièce. Tout ce qui suit découle uniquement de ce qui apparaît dans ces mesures."
+  },
+  "struct_010": {
+    "title": "Le Compte à rebours",
+    "description": "Divisez la séance en dix segments égaux. Chaque segment doit contenir exactement une voix ou un instrument actif de moins que le précédent."
+  },
+  "rhythm_001": {
+    "title": "La Mesure impaire",
+    "description": "Toute la pièce doit être écrite dans une seule mesure impaire de votre choix (5, 7, 9, 11 ou 13). Aucune modulation métrique. Aucune liberté prise au nom du feeling."
+  },
+  "rhythm_002": {
+    "title": "Le Glissement de pulsation",
+    "description": "Choisissez un tempo. Toutes les 90 secondes, la pulsation doit passer à une subdivision encore jamais utilisée. Vous disposez d'exactement six subdivisions."
+  },
+  "rhythm_003": {
+    "title": "Le Verrou polyrythmique",
+    "description": "Deux couches rythmiques doivent être présentes en permanence. Elles ne doivent jamais tomber sur le même temps après le tout premier temps."
+  },
+  "rhythm_004": {
+    "title": "La Taxe du silence",
+    "description": "Pour 10 secondes de son, vous devez 3 secondes de silence complet. La dette doit être payée avant le début de la phrase suivante."
+  },
+  "rhythm_005": {
+    "title": "L'Isorythmie",
+    "description": "Écrivez un seul motif rythmique d'exactement 13 temps. Chaque événement mélodique ou harmonique de la pièce doit tomber sur un temps de ce motif. Il se répète sans variation."
+  },
+  "rhythm_006": {
+    "title": "La Cage métrique",
+    "description": "La pièce alterne strictement entre 3/4 et 7/8. Aucune mesure ne peut utiliser un autre chiffrage. Aucune mesure de transition."
+  },
+  "rhythm_007": {
+    "title": "La Pulsation déclinante",
+    "description": "Commencez à 140 BPM. Toutes les deux minutes, le tempo baisse d'exactement 15 BPM. N'arrondissez pas. Ne compensez pas. Laissez la pièce ralentir jusqu'à l'immobilité."
+  },
+  "rhythm_008": {
+    "title": "Le Contretemps",
+    "description": "Aucun événement ne peut tomber sur un temps fort. Chaque attaque doit être syncopée. Si elle tombe sur le premier temps, elle est fausse."
+  },
+  "rhythm_009": {
+    "title": "La Dette de pulsation",
+    "description": "Toute séquence de 20 secondes de rythme doit être suivie de 5 secondes de silence. Sans exception."
+  },
+  "rhythm_010": {
+    "title": "Le Tempo figé",
+    "description": "Choisissez un tempo. Vous ne devez ni le changer, ni le moduler, ni en suggérer la moindre variation pendant toute la pièce."
+  },
+  "rhythm_011": {
+    "title": "La Grille brisée",
+    "description": "La moitié de vos événements rythmiques doit être délibérément hors de la grille. Ils ne peuvent pas être quantifiés."
+  },
+  "rhythm_012": {
+    "title": "Le Piège de l'accélération",
+    "description": "Commencez à 60 BPM. Augmentez le tempo d'exactement 5 BPM chaque minute."
+  },
+  "rhythm_013": {
+    "title": "Le Motif unique",
+    "description": "Écrivez un seul motif rythmique de 2 mesures au maximum. Toute la pièce ne doit utiliser que ce motif."
+  },
+  "rhythm_014": {
+    "title": "Le Premier Temps manquant",
+    "description": "Vous ne pouvez jamais placer une note ou une grosse caisse sur le premier temps."
+  },
+  "rhythm_015": {
+    "title": "L'Asymétrie",
+    "description": "Chaque mesure doit avoir un motif rythmique différent. Aucune répétition n'est permise."
+  },
+  "rhythm_016": {
+    "title": "L'Effondrement",
+    "description": "À la minute 45, tout le rythme doit se réduire à une seule pulsation répétée."
+  },
+  "rhythm_017": {
+    "title": "La Dérive des couches",
+    "description": "Chaque couche doit avoir un tempo légèrement différent, avec un écart de 1 à 3 BPM. Elles doivent se décaler au fil du temps."
+  },
+  "rhythm_018": {
+    "title": "La Fragmentation",
+    "description": "Aucune phrase rythmique ne peut dépasser 2 secondes."
+  },
+  "texture_001": {
+    "title": "La Voix seule",
+    "description": "Une seule ligne monophonique. Pas d'accords, pas d'harmonie, pas de superposition, pas d'effets. Une note à la fois, du début à la fin."
+  },
+  "texture_002": {
+    "title": "L'Essaim dense",
+    "description": "Au moins six voix simultanées doivent être présentes en permanence. Si une voix s'éteint, une autre doit déjà sonner avant que le silence ne s'installe."
+  },
+  "texture_003": {
+    "title": "Le Bourdon",
+    "description": "Une note ou un accord tenu doit sonner sans interruption pendant toute la pièce. Tout le reste se construit au-dessus. Sa hauteur ne change jamais."
+  },
+  "texture_004": {
+    "title": "Le Pointillisme",
+    "description": "Aucune note plus longue qu'une noire. Chaque son est un événement unique et isolé. Un silence sépare chaque attaque."
+  },
+  "texture_005": {
+    "title": "L'Hétérophonie",
+    "description": "Toutes les voix doivent jouer la même mélodie, mais chacune à un tempo différent. Elles doivent commencer et finir en même temps."
+  },
+  "texture_006": {
+    "title": "Le Son brut",
+    "description": "Un seul timbre est permis pendant toute la durée. Pas de filtre, pas de modulation, pas de distorsion, pas de réverbération. Un seul instrument ou un seul type de synthèse, sans altération."
+  },
+  "texture_007": {
+    "title": "Le Cluster",
+    "description": "Toute l'harmonie doit être construite à partir de clusters de demi-tons voisins. Aucun intervalle plus large qu'une tierce mineure ne peut exister entre deux notes simultanées."
+  },
+  "texture_008": {
+    "title": "Le Miroir",
+    "description": "Divisez l'ensemble en deux groupes. Le groupe B doit refléter le groupe A en temps réel : chaque attaque est renvoyée, chaque silence est doublé. Ils sont inséparables."
+  },
+  "texture_009": {
+    "title": "Le Cœur de silence",
+    "description": "Au moins 50 % de la pièce doit être du silence."
+  },
+  "texture_010": {
+    "title": "Le Gel harmonique",
+    "description": "Tout le contenu harmonique doit rester dans un seul accord. Pas de modulation, pas de substitution, pas de progression."
+  },
+  "texture_011": {
+    "title": "Le Verrou de registre",
+    "description": "Toutes les notes doivent tenir dans une seule octave. Aucune note ne peut franchir cette limite."
+  },
+  "texture_012": {
+    "title": "Le Signal sec",
+    "description": "Aucun effet n'est permis. Pas de réverbération, pas de delay, pas de modulation. Seulement le signal brut et direct."
+  },
+  "texture_013": {
+    "title": "Le Monde inversé",
+    "description": "Tout l'audio doit être joué à l'envers. Chaque son, chaque phrase, chaque couche."
+  },
+  "texture_014": {
+    "title": "Le Plancher de bruit",
+    "description": "Tous les sons doivent provenir de sources de bruit. Pas d'instruments à hauteur définie, pas de samples."
+  },
+  "texture_015": {
+    "title": "La Dualité",
+    "description": "Deux voix seulement. Ni plus, ni moins. Elles doivent coexister pendant toute la pièce."
+  },
+  "texture_016": {
+    "title": "Les Registres extrêmes",
+    "description": "N'utilisez que le registre le plus grave ou le plus aigu de vos instruments. Le registre médian est interdit."
+  },
+  "texture_017": {
+    "title": "Le Champ granulaire",
+    "description": "Tous les sons doivent être extrêmement courts, comme des grains. Aucun son tenu."
+  },
+  "texture_018": {
+    "title": "Le Mouvement continu",
+    "description": "Aucune note tenue n'est permise. Tout doit évoluer ou bouger. L'immobilité est interdite."
+  },
+  "chaos_001": {
+    "title": "La Corruption",
+    "description": "À la 30e minute, détruisez un tiers de votre matériau. Ne le reconstruisez pas. Continuez à composer avec ce qui reste."
+  },
+  "chaos_002": {
+    "title": "Le Corps étranger",
+    "description": "À un moment de la pièce, vous devez introduire un seul élément issu d'un genre complètement différent. La musique qui l'entoure ne doit ni le résoudre ni l'expliquer."
+  },
+  "chaos_003": {
+    "title": "La Main de l'inconnu",
+    "description": "À la 20e minute, arrêtez-vous. Notez ce que vous comptiez faire ensuite. Puis faites le contraire."
+  },
+  "chaos_004": {
+    "title": "L'Effacement",
+    "description": "Une fois les 60 premières secondes de la pièce écoulées, vous ne pouvez plus utiliser aucune hauteur ni aucun intervalle entendu pendant ces 60 secondes."
+  },
+  "chaos_005": {
+    "title": "Le Saboteur",
+    "description": "À la moitié de la séance, introduisez un élément répétitif qui contredit activement la contrainte de Structure. Il doit persister jusqu'à la fin."
+  },
+  "chaos_006": {
+    "title": "La Confession",
+    "description": "Glissez un son personnel dans la pièce : un enregistrement de votre voix, un lieu que vous connaissez, un objet qui vous appartient. Il doit être audible. Il ne peut pas être traité au point d'être méconnaissable."
+  },
+  "chaos_007": {
+    "title": "L'Inversion",
+    "description": "À mi-parcours, inversez la trajectoire dynamique de tout ce que vous avez écrit jusque-là. Le fort devient faible. Le faible devient fort. La forme se retourne."
+  },
+  "chaos_008": {
+    "title": "Le Temps emprunté",
+    "description": "Vous devez citer, à l'identique et sans modification, au moins quatre mesures d'une musique que vous n'avez pas écrite. La citation doit s'intégrer à la structure comme si elle y avait sa place."
+  },
+  "chaos_009": {
+    "title": "L'Angle mort",
+    "description": "Retirez un sens à votre processus de composition. Si vous notez, n'écoutez pas. Si vous écoutez, ne regardez pas ce que vous écrivez. Tenez cette règle pendant les 20 dernières minutes."
+  },
+  "chaos_010": {
+    "title": "La Rupture",
+    "description": "À la 40e minute, terminez la pièce. Ce qui existe à cet instant est la version finale. Les 20 minutes restantes sont du silence. Vous ne pouvez rien y ajouter."
+  },
+  "chaos_011": {
+    "title": "Le Poids",
+    "description": "La pièce doit contenir au moins un passage d'inconfort soutenu et délibéré. Pas une tension qui se résout : un inconfort qui persiste. L'auditeur ne doit pas pouvoir détourner le regard."
+  },
+  "chaos_012": {
+    "title": "Le Collaborateur",
+    "description": "Contactez une autre personne. Donnez-lui une seule contrainte, qui ne soit pas l'une des vôtres. Intégrez sa réponse à la pièce sans explication."
+  },
+  "chaos_013": {
+    "title": "La Remise à zéro",
+    "description": "À la minute 30, supprimez tout et repartez du silence."
+  },
+  "chaos_014": {
+    "title": "L'Interruption",
+    "description": "À un moment choisi au hasard, arrêtez-vous pendant 2 minutes. Ne faites rien. Ne composez pas. N'écoutez pas. Attendez."
+  },
+  "chaos_015": {
+    "title": "La Surcharge",
+    "description": "À la minute 40, doublez instantanément le nombre d'éléments actifs. Sans transition, sans préparation."
+  },
+  "chaos_016": {
+    "title": "Le Point d'effondrement",
+    "description": "À la minute 50, réduisez tout à un seul élément. Un son, une voix, un geste."
+  },
+  "chaos_017": {
+    "title": "La Source extérieure",
+    "description": "Vous devez enregistrer un nouveau son pendant la séance et l'utiliser dans la pièce. Il ne peut pas être préparé à l'avance."
+  },
+  "chaos_018": {
+    "title": "La Perturbation",
+    "description": "Introduisez un son qui n'a rien à faire dans la pièce. Il doit rester. Ne le justifiez pas."
+  },
+  "chaos_019": {
+    "title": "La Coupure",
+    "description": "Retirez un segment continu de 10 secondes de votre pièce. Choisissez l'endroit. Le trou doit rester."
+  },
+  "chaos_020": {
+    "title": "Le Verrou d'inversion",
+    "description": "Toutes les mélodies doivent être renversées après la minute 30. Chaque intervalle ascendant devient descendant, chaque descendant devient ascendant."
+  },
+  "chaos_021": {
+    "title": "La Perte de mémoire",
+    "description": "Vous ne pouvez plus réécouter ce que vous avez créé avant la minute 20. Composez le reste uniquement de mémoire."
+  },
+  "chaos_022": {
+    "title": "La Contrainte finale",
+    "description": "Les 5 dernières minutes doivent être composées dans un silence complet. Aucune lecture. Aucune écoute de contrôle. Faites confiance à vos décisions."
+  },
+  "legendary_001": {
+    "title": "Le Vide",
+    "description": "Terminez la pièce à la minute 20. Le temps restant est inutilisé. La séance continue, mais vous ne composez rien."
+  },
+  "legendary_002": {
+    "title": "L'Observateur",
+    "description": "Quelqu'un d'autre doit prendre une décision cruciale à votre place. Vous devez l'appliquer sans discuter."
+  },
+  "legendary_003": {
+    "title": "L'Irréversible",
+    "description": "Une fois placé, un son ne peut être ni retiré ni modifié. Chaque décision est définitive."
+  },
+  "legendary_004": {
+    "title": "La Création aveugle",
+    "description": "Vous devez composer sans regarder votre DAW, votre partition ou votre interface. Orientez-vous uniquement de mémoire et à l'oreille."
+  },
+  "legendary_005": {
+    "title": "La Boucle temporelle",
+    "description": "Répétez les mêmes 2 minutes de musique pendant toute la pièce. Aucune variation, aucun développement, aucune échappatoire."
+  },
+  "legendary_006": {
+    "title": "La Contrainte annulée",
+    "description": "Ignorez complètement l'une de vos contraintes précédentes. Choisissez laquelle. Les autres restent en vigueur."
+  },
+  "legendary_007": {
+    "title": "La Perte d'identité",
+    "description": "Vous devez changer entièrement de genre à mi-parcours. Les deux moitiés ne doivent partager ni esthétique ni langage."
+  },
+  "legendary_008": {
+    "title": "La Réalité différée",
+    "description": "Tout ce que vous entendez doit être retardé d'au moins 2 secondes. Vous composez dans le passé."
+  },
+  "legendary_009": {
+    "title": "La Prise unique",
+    "description": "Vous devez tout enregistrer en une seule passe ininterrompue. Aucun montage, aucun overdub, aucune correction."
+  },
+  "legendary_010": {
+    "title": "La Fin coupée",
+    "description": "La pièce doit s'arrêter net, sans résolution. Aucun fondu, aucun relâchement, aucune conclusion."
+  }
+}
+  </script>
+  <!-- Pairs of cards that can never be drawn together. Each pair is listed once. -->
+  <script id="data-incompatible" type="application/json">
+{
+  "struct_001": ["rhythm_002", "rhythm_007", "rhythm_012", "chaos_004", "chaos_007", "chaos_020", "legendary_007"],
+  "struct_002": ["rhythm_004", "rhythm_009", "texture_009", "chaos_019", "chaos_007", "chaos_015", "legendary_005", "legendary_010"],
+  "struct_003": ["rhythm_002", "rhythm_015", "chaos_004", "chaos_020", "legendary_005", "legendary_007", "rhythm_003", "texture_002", "texture_015", "chaos_015"],
+  "struct_004": ["rhythm_002", "rhythm_007", "rhythm_012", "rhythm_015", "rhythm_016", "texture_018", "chaos_002", "chaos_004", "chaos_015", "chaos_016", "chaos_018", "chaos_020", "legendary_007", "rhythm_004", "rhythm_009", "texture_009", "chaos_019"],
+  "struct_005": ["rhythm_003", "texture_002", "texture_003", "texture_015", "legendary_005"],
+  "struct_006": ["rhythm_002", "rhythm_007", "rhythm_012", "rhythm_015", "rhythm_016", "texture_005", "chaos_004", "chaos_020", "legendary_007"],
+  "struct_007": ["rhythm_003", "texture_002", "texture_015", "texture_001", "texture_005", "chaos_004", "chaos_013", "chaos_015", "legendary_007", "legendary_003", "legendary_005"],
+  "struct_008": ["rhythm_002", "rhythm_015", "chaos_004", "legendary_007"],
+  "struct_009": ["rhythm_002", "chaos_004", "legendary_007"],
+  "struct_010": ["texture_001", "texture_002", "texture_005", "texture_008", "texture_015", "chaos_013", "chaos_015", "chaos_016", "legendary_005", "chaos_010", "legendary_001"],
+  "rhythm_002": ["legendary_005"],
+  "rhythm_003": ["chaos_016", "chaos_019"],
+  "rhythm_005": ["chaos_008"],
+  "rhythm_006": ["chaos_008"],
+  "rhythm_007": ["legendary_005"],
+  "rhythm_008": ["chaos_008"],
+  "rhythm_012": ["legendary_005"],
+  "rhythm_015": ["chaos_005", "legendary_005"],
+  "rhythm_016": ["chaos_010", "legendary_001", "legendary_005"],
+  "rhythm_017": ["legendary_009"],
+  "rhythm_018": ["chaos_008"],
+  "texture_001": ["chaos_005", "chaos_015", "legendary_008"],
+  "texture_002": ["chaos_016", "chaos_019", "legendary_009"],
+  "texture_003": ["chaos_004", "chaos_019"],
+  "texture_004": ["chaos_008"],
+  "texture_005": ["chaos_015", "chaos_016", "legendary_009"],
+  "texture_006": ["chaos_006", "chaos_017", "chaos_018", "legendary_008"],
+  "texture_007": ["chaos_004"],
+  "texture_008": ["chaos_016"],
+  "texture_010": ["chaos_004"],
+  "texture_012": ["legendary_008"],
+  "texture_013": ["chaos_006", "chaos_008", "legendary_009"],
+  "texture_014": ["chaos_006", "chaos_008", "chaos_017", "chaos_004", "chaos_020"],
+  "texture_015": ["chaos_015", "chaos_016", "chaos_019"],
+  "texture_017": ["chaos_008"],
+  "texture_018": ["legendary_005"]
 }
   </script>
   <script id="data-structures" type="application/json">
@@ -1348,15 +1833,20 @@ const State = (() => {
     timer: {
       total: 3600,             // 60 minutes in seconds
       remaining: 3600,
+      endsAt: null,            // wall-clock deadline (ms); remaining is derived from it
       intervalId: null
     },
     session: {
       startedAt: null,
       endedAt: null,
+      finishedEarly: false,
       frictionRating: null,
       note: ''
     },
-    strings: {},               // loaded text strings
+    lang: 'en',                // 'en' | 'fr'
+    strings: {},               // loaded text strings, by language
+    cardsFr: {},               // French card texts, by card id
+    incompatible: {},          // card id -> ids it can never be drawn with
     data: {                    // loaded constraint pools
       structures: [],
       rhythms: [],
@@ -1374,7 +1864,103 @@ const State = (() => {
   }
 
   function _notify() {
+    _persist();
     _subscribers.forEach(fn => fn(_state));
+  }
+
+  // --- Current ritual persistence (survives a page reload) ---
+  const CURRENT_KEY = 'songforge_current';
+  const LANG_KEY = 'songforge_lang';
+
+  function _persist() {
+    const id = card => (card ? card.id : null);
+    try {
+      if (_state.phase === 'onboarding') {
+        localStorage.removeItem(CURRENT_KEY);
+        return;
+      }
+      localStorage.setItem(CURRENT_KEY, JSON.stringify({
+        phase: _state.phase,
+        structure: id(_state.structure),
+        constraintType: _state.constraintType,
+        constraint: id(_state.constraint),
+        chaos: id(_state.chaos),
+        legendary: _state.legendary,
+        total: _state.timer.total,
+        endsAt: _state.timer.endsAt,
+        session: _state.session
+      }));
+    } catch (e) { /* storage unavailable: play without saving */ }
+  }
+
+  /**
+   * Restores the ritual in progress, if any. Call once, after the data is loaded.
+   */
+  function restore() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(CURRENT_KEY));
+    } catch (e) { /* ignore corrupt data */ }
+    if (!saved || !saved.phase) return;
+
+    const all = Object.values(_state.data).flat();
+    const find = id => all.find(card => card.id === id) || null;
+    const structure = find(saved.structure);
+    const constraint = find(saved.constraint);
+    const chaos = find(saved.chaos);
+
+    // Ignore a save that no longer matches the cards
+    const needsAll = ['recap', 'timer', 'end'].includes(saved.phase);
+    if (needsAll && !(structure && constraint && chaos && saved.constraintType)) return;
+    if (['draw_constraint', 'draw_chaos'].includes(saved.phase) && !saved.constraintType) return;
+    if (saved.phase === 'timer' && !saved.endsAt) return;
+
+    _state.phase = saved.phase;
+    _state.structure = structure;
+    _state.constraintType = saved.constraintType;
+    _state.constraint = constraint;
+    _state.chaos = chaos;
+    _state.legendary = !!saved.legendary;
+    _state.session = { ..._state.session, ...saved.session };
+    if (saved.phase === 'timer') {
+      _state.timer.total = saved.total;
+      _state.timer.endsAt = saved.endsAt;
+      _runTimer();
+    }
+  }
+
+  // --- Language ---
+  function initLang() {
+    let saved = null;
+    try { saved = localStorage.getItem(LANG_KEY); } catch (e) { /* ignore */ }
+    const browser = (navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+    _state.lang = ['en', 'fr'].includes(saved) ? saved : browser;
+  }
+
+  function setLang(lang) {
+    _state.lang = lang;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+  }
+
+  // Dot-notation string lookup in the current language: "onboarding.begin_button"
+  function t(key) {
+    return key.split('.').reduce((obj, k) => (obj || {})[k], _state.strings[_state.lang]) || key;
+  }
+
+  // Card text in the current language
+  function localize(card) {
+    if (!card || _state.lang !== 'fr') return card;
+    return { ...card, ..._state.cardsFr[card.id] };
+  }
+
+  // Cards that contradict any of the given cards
+  function incompatibleWith(...cards) {
+    const ids = cards.filter(Boolean).map(card => card.id);
+    const map = _state.incompatible;
+    return [
+      ...ids.flatMap(id => map[id] || []),
+      ...Object.keys(map).filter(id => map[id].some(other => ids.includes(other)))
+    ];
   }
 
   // --- Getters ---
@@ -1392,11 +1978,7 @@ const State = (() => {
     
     // Stop the timer if we're entering the end phase
     if (phase === 'end' && _state.timer.intervalId) {
-      clearInterval(_state.timer.intervalId);
-      _state.timer.intervalId = null;
-      if (!_state.session.endedAt) {
-        _state.session.endedAt = Date.now();
-      }
+      _endSession(Date.now());
     }
     
     _notify();
@@ -1431,6 +2013,14 @@ const State = (() => {
     _state.strings = strings;
   }
 
+  function setCardsFr(cards) {
+    _state.cardsFr = cards;
+  }
+
+  function setIncompatible(map) {
+    _state.incompatible = map;
+  }
+
   function setData(key, data) {
     _state.data[key] = data;
   }
@@ -1438,10 +2028,14 @@ const State = (() => {
   function setFrictionRating(rating) {
     _state.session.frictionRating = rating;
     // Don't notify - this is just data, not a phase change
+    _persist();
+    saveSession();
   }
 
   function setNote(note) {
     _state.session.note = note;
+    _persist();
+    saveSession();
   }
 
   function resetConstraints() {
@@ -1450,27 +2044,84 @@ const State = (() => {
     _state.chaos = null;
     _state.constraintType = null;
     _state.legendary = false;
+    _state.session = { startedAt: null, endedAt: null, finishedEarly: false, frictionRating: null, note: '' };
   }
 
   // --- Timer ---
+  // Browsers slow down or suspend timers in background tabs, so ticks are never
+  // counted: the remaining time is always computed from the wall-clock deadline.
   function startTimer() {
     _state.session.startedAt = Date.now();
-    _state.timer.remaining = _state.timer.total;
+    _state.session.endedAt = null;
+    _state.session.finishedEarly = false;
+    _state.timer.endsAt = _state.session.startedAt + _state.timer.total * 1000;
     _state.phase = 'timer';
+    _runTimer();
+    _notify();
+  }
 
-    _state.timer.intervalId = setInterval(() => {
-      _state.timer.remaining -= 1;
+  function _runTimer() {
+    clearInterval(_state.timer.intervalId);
+    _state.timer.intervalId = setInterval(syncTimer, 250);
+    _updateRemaining();
+  }
 
-      if (_state.timer.remaining <= 0) {
-        clearInterval(_state.timer.intervalId);
-        _state.timer.intervalId = null;
-        _state.timer.remaining = 0;
-        _state.session.endedAt = Date.now();
-        _state.phase = 'end';
-      }
+  function _updateRemaining() {
+    const left = Math.ceil((_state.timer.endsAt - Date.now()) / 1000);
+    // Clamp to total in case the system clock was moved back
+    _state.timer.remaining = Math.min(_state.timer.total, Math.max(0, left));
+  }
 
+  /**
+   * Recomputes the remaining time. Also called when the tab becomes visible again.
+   */
+  function syncTimer() {
+    if (_state.phase !== 'timer') return;
+    const before = _state.timer.remaining;
+    _updateRemaining();
+
+    if (_state.timer.remaining <= 0) {
+      _endSession(_state.timer.endsAt);
+      _state.phase = 'end';
       _notify();
-    }, 1000);
+    } else if (_state.timer.remaining !== before) {
+      _notify();
+    }
+  }
+
+  function _endSession(endedAt) {
+    clearInterval(_state.timer.intervalId);
+    _state.timer.intervalId = null;
+    if (!_state.session.endedAt) _state.session.endedAt = endedAt;
+    saveSession();
+  }
+
+  /**
+   * Ends the session before the deadline.
+   */
+  function finishEarly() {
+    syncTimer(); // the deadline may have passed since the last tick
+    if (_state.phase !== 'timer') return;
+    _state.session.finishedEarly = true;
+    setPhase('end');
+  }
+
+  /**
+   * Changes the session length, including for a running session (dev mode).
+   */
+  function setTimerSeconds(seconds) {
+    _state.timer.total = seconds;
+    _state.timer.remaining = seconds;
+    if (_state.phase === 'timer') {
+      _state.timer.endsAt = Date.now() + seconds * 1000;
+      _notify();
+    }
+  }
+
+  function newRitual() {
+    resetConstraints();
+    _state.timer.endsAt = null;
+    setPhase('onboarding');
   }
 
   function getTimeRemaining() {
@@ -1478,9 +2129,13 @@ const State = (() => {
   }
 
   // --- Session persistence ---
+  // One history entry per session, updated when the rating or note changes.
   function saveSession() {
+    if (!_state.session.startedAt) return;
     const session = {
-      date: _state.session.startedAt ? new Date(_state.session.startedAt).toISOString() : null,
+      date: new Date(_state.session.startedAt).toISOString(),
+      endedAt: _state.session.endedAt ? new Date(_state.session.endedAt).toISOString() : null,
+      finishedEarly: _state.session.finishedEarly,
       structure: _state.structure,
       constraintType: _state.constraintType,
       constraint: _state.constraint,
@@ -1495,8 +2150,14 @@ const State = (() => {
       history = JSON.parse(localStorage.getItem('songforge_history') || '[]');
     } catch (e) { /* ignore corrupt data */ }
 
-    history.push(session);
-    localStorage.setItem('songforge_history', JSON.stringify(history));
+    if (!Array.isArray(history)) history = [];
+
+    const index = history.findIndex(entry => entry && entry.date === session.date);
+    if (index === -1) history.push(session);
+    else history[index] = session;
+    try {
+      localStorage.setItem('songforge_history', JSON.stringify(history));
+    } catch (e) { /* storage unavailable */ }
   }
 
   function getHistory() {
@@ -1522,6 +2183,18 @@ const State = (() => {
     setFrictionRating,
     setNote,
     startTimer,
+    syncTimer,
+    finishEarly,
+    setTimerSeconds,
+    newRitual,
+    restore,
+    initLang,
+    setLang,
+    t,
+    localize,
+    incompatibleWith,
+    setCardsFr,
+    setIncompatible,
     getTimeRemaining,
     saveSession,
     getHistory,
@@ -1572,12 +2245,12 @@ const Draw = (() => {
    * 15% chance to draw from legendary pool instead of normal chaos.
    * Returns { constraint, isLegendary }
    */
-  function chaos(normalPool, legendaryPool) {
+  function chaos(normalPool, legendaryPool, excludeIds = []) {
     const roll = Math.random();
     const isLegendary = roll < 0.15; // 15% chance
     
     const pool = isLegendary ? legendaryPool : normalPool;
-    const drawn = one(pool);
+    const drawn = one(pool, excludeIds);
     
     return { constraint: drawn, isLegendary };
   }
@@ -1612,51 +2285,65 @@ const Log = (() => {
   }
 
   /**
+   * Actual session length, e.g. "42 minutes".
+   */
+  function duration(state) {
+    const { startedAt, endedAt } = state.session;
+    if (!startedAt || !endedAt) return '—';
+    const minutes = Math.max(1, Math.round((endedAt - startedAt) / 60000));
+    return `${minutes} ${State.t(minutes === 1 ? 'log.minute' : 'log.minutes')}`;
+  }
+
+  /**
    * Generates the full session log text.
    * @param {object} state — the current application state snapshot
    * @returns {string} formatted log
    */
   function generate(state) {
-    const s = state.structure || {};
-    const c = state.constraint || {};
-    const ch = state.chaos || {};
-    const cType = state.constraintType || '—';
+    const t = State.t;
+    const s = State.localize(state.structure) || {};
+    const c = State.localize(state.constraint) || {};
+    const ch = State.localize(state.chaos) || {};
+    const cType = state.constraintType ? t('recap.constraint_' + state.constraintType) : '—';
     const rating = state.session.frictionRating || '—';
     const note = state.session.note || '—';
     const date = _formatDate(state.session.startedAt);
-    const legendary = state.legendary ? ' [LEGENDARY]' : '';
+    const legendary = state.legendary ? ` [${t('draw.legendary')}]` : '';
+
+    const early = state.session.finishedEarly ? ` (${t('log.early')})` : '';
+    const label = key => t(key).padEnd(9);
 
     const lines = [
       '─────────────────────────',
       'SONGFORGE',
-      'The Book of Maledictions',
+      t('app.subtitle'),
       '─────────────────────────',
       '',
-      `Date     : ${date}`,
-      `Duration : 60 minutes`,
+      `${label('log.date')}: ${date}`,
+      `${label('log.duration')}: ${duration(state)}${early}`,
       '',
-      '─── I. Structure ─────────',
+      `─── I. ${t('recap.constraint_structure')} ─────────`,
       `${s.title || '—'}`,
       `${s.description || ''}`,
       '',
-      `─── II. ${cType.charAt(0).toUpperCase() + cType.slice(1)} ──────────────`,
+      `─── II. ${cType} ──────────────`,
       `${c.title || '—'}`,
       `${c.description || ''}`,
       '',
-      `─── III. Chaos${legendary} ───────────`,
+      `─── III. ${t('recap.constraint_chaos_short')}${legendary} ───────────`,
       `${ch.title || '—'}`,
       `${ch.description || ''}`,
       '',
       '─────────────────────────',
-      `Friction : ${rating} / 10`,
-      `Note     : ${note}`,
+      `${label('log.friction')}: ${rating} / 10`,
+      `${label('log.note')}: ${note}`,
       '─────────────────────────'
     ];
 
     return lines.join('\n');
   }
 
-  return { generate };
+  return { generate, duration };
 })();
 
   </script>
@@ -1739,16 +2426,16 @@ const DevMode = (() => {
       case 'skip-to-timer':
         // Set dummy constraints if not set
         if (!State.get('structure')) {
-          State.setStructure(Draw.one(State.get('data').structures));
+          State.setStructure(Draw.one(State.get('data').structures, State.incompatibleWith(State.get('constraint'), State.get('chaos'))));
         }
         if (!State.get('constraintType')) {
           State.setConstraintType('rhythm');
         }
         if (!State.get('constraint')) {
-          State.setConstraint(Draw.one(State.get('data').rhythms));
+          State.setConstraint(Draw.one(State.get('data').rhythms, State.incompatibleWith(State.get('structure'), State.get('chaos'))));
         }
         if (!State.get('chaos')) {
-          const result = Draw.chaos(State.get('data').chaos, State.get('data').legendaryChaos);
+          const result = Draw.chaos(State.get('data').chaos, State.get('data').legendaryChaos, State.incompatibleWith(State.get('structure'), State.get('constraint')));
           State.setChaos(result.constraint);
           State.setLegendary(result.isLegendary);
         }
@@ -1756,11 +2443,11 @@ const DevMode = (() => {
         break;
 
       case 'skip-to-end':
-        if (!State.get('structure')) State.setStructure(Draw.one(State.get('data').structures));
+        if (!State.get('structure')) State.setStructure(Draw.one(State.get('data').structures, State.incompatibleWith(State.get('constraint'), State.get('chaos'))));
         if (!State.get('constraintType')) State.setConstraintType('rhythm');
-        if (!State.get('constraint')) State.setConstraint(Draw.one(State.get('data').rhythms));
+        if (!State.get('constraint')) State.setConstraint(Draw.one(State.get('data').rhythms, State.incompatibleWith(State.get('structure'), State.get('chaos'))));
         if (!State.get('chaos')) {
-          const result = Draw.chaos(State.get('data').chaos, State.get('data').legendaryChaos);
+          const result = Draw.chaos(State.get('data').chaos, State.get('data').legendaryChaos, State.incompatibleWith(State.get('structure'), State.get('constraint')));
           State.setChaos(result.constraint);
           State.setLegendary(result.isLegendary);
         }
@@ -1768,12 +2455,12 @@ const DevMode = (() => {
         break;
 
       case 'reset':
-        location.reload();
+        State.newRitual();
         break;
 
       case 'reroll-structure':
         if (!window.SONGFORGE_GOD_MODE) return;
-        State.setStructure(Draw.one(State.get('data').structures));
+        State.setStructure(Draw.one(State.get('data').structures, State.incompatibleWith(State.get('constraint'), State.get('chaos'))));
         console.log('[GOD] Structure rerolled');
         break;
 
@@ -1782,14 +2469,14 @@ const DevMode = (() => {
         const type = State.get('constraintType');
         if (type) {
           const pool = type === 'rhythm' ? State.get('data').rhythms : State.get('data').textures;
-          State.setConstraint(Draw.one(pool));
+          State.setConstraint(Draw.one(pool, State.incompatibleWith(State.get('structure'), State.get('chaos'))));
           console.log(`[GOD] ${type} rerolled`);
         }
         break;
 
       case 'reroll-chaos':
         if (!window.SONGFORGE_GOD_MODE) return;
-        const result = Draw.chaos(State.get('data').chaos, State.get('data').legendaryChaos);
+        const result = Draw.chaos(State.get('data').chaos, State.get('data').legendaryChaos, State.incompatibleWith(State.get('structure'), State.get('constraint')));
         State.setChaos(result.constraint);
         State.setLegendary(result.isLegendary);
         console.log('[GOD] Chaos rerolled', result.isLegendary ? '[LEGENDARY]' : '');
@@ -1797,7 +2484,7 @@ const DevMode = (() => {
 
       case 'force-legendary':
         if (!window.SONGFORGE_GOD_MODE) return;
-        const legendary = Draw.one(State.get('data').legendaryChaos);
+        const legendary = Draw.one(State.get('data').legendaryChaos, State.incompatibleWith(State.get('structure'), State.get('constraint')));
         State.setChaos(legendary);
         State.setLegendary(true);
         console.log('[GOD] Forced legendary:', legendary.title);
@@ -1806,8 +2493,7 @@ const DevMode = (() => {
       case 'set-timer':
         const seconds = parseInt(document.getElementById('dev-timer-input').value, 10);
         if (seconds > 0) {
-          State.get('timer').total = seconds;
-          State.get('timer').remaining = seconds;
+          State.setTimerSeconds(seconds);
           console.log(`[DEV] Timer set to ${seconds}s`);
         }
         break;
@@ -1853,9 +2539,10 @@ const UI = (() => {
 
   // ─── Helpers ──────────────────────────────────────────
 
-  function t(key) {
-    // Dot-notation string lookup: "onboarding.begin_button"
-    return key.split('.').reduce((obj, k) => (obj || {})[k], State.get('strings')) || key;
+  const t = State.t;
+
+  function typeLabel(type) {
+    return t('recap.constraint_' + type);
   }
 
   function clearRoot() {
@@ -1901,6 +2588,7 @@ const UI = (() => {
       State.setStructure(drawn);
       return; // Exit and let the state change trigger a re-render
     }
+    drawn = State.localize(drawn);
 
     root.innerHTML = `
       <div class="screen screen-draw">
@@ -1961,10 +2649,11 @@ const UI = (() => {
       const pool = type === 'rhythm'
         ? State.get('data').rhythms
         : State.get('data').textures;
-      drawn = Draw.one(pool);
+      drawn = Draw.one(pool, State.incompatibleWith(State.get('structure')));
       State.setConstraint(drawn);
       return; // Exit and let the state change trigger a re-render
     }
+    drawn = State.localize(drawn);
 
     const type = State.get('constraintType');
 
@@ -1973,7 +2662,7 @@ const UI = (() => {
         <div class="draw-inner">
           <div class="draw-step">
             <span class="step-number">${t('draw.choice_header')}</span>
-            <span class="step-label">${type.charAt(0).toUpperCase() + type.slice(1)}</span>
+            <span class="step-label">${typeLabel(type)}</span>
           </div>
           <div class="constraint-card" id="card-constraint">
             <h2 class="card-title">${drawn.title}</h2>
@@ -1999,7 +2688,8 @@ const UI = (() => {
     if (!drawn) {
       const result = Draw.chaos(
         State.get('data').chaos,
-        State.get('data').legendaryChaos
+        State.get('data').legendaryChaos,
+        State.incompatibleWith(State.get('structure'), State.get('constraint'))
       );
       drawn = result.constraint;
       isLegendary = result.isLegendary;
@@ -2008,9 +2698,10 @@ const UI = (() => {
       State.setLegendary(isLegendary);
       return; // Exit and let the state change trigger a re-render
     }
+    drawn = State.localize(drawn);
 
     const legendaryClass = isLegendary ? 'card-legendary' : '';
-    const legendaryLabel = isLegendary ? '<span class="legendary-tag">LEGENDARY</span>' : '';
+    const legendaryLabel = isLegendary ? `<span class="legendary-tag">${t('draw.legendary')}</span>` : '';
 
     root.innerHTML = `
       <div class="screen screen-draw">
@@ -2037,9 +2728,9 @@ const UI = (() => {
 
   function renderRecap() {
     setBodyClass('phase-recap');
-    const s = State.get('structure');
-    const c = State.get('constraint');
-    const ch = State.get('chaos');
+    const s = State.localize(State.get('structure'));
+    const c = State.localize(State.get('constraint'));
+    const ch = State.localize(State.get('chaos'));
     const cType = State.get('constraintType');
 
     root.innerHTML = `
@@ -2053,7 +2744,7 @@ const UI = (() => {
               <p class="recap-card-desc">${s.description}</p>
             </div>
             <div class="recap-card">
-              <span class="recap-card-label">${cType.charAt(0).toUpperCase() + cType.slice(1)}</span>
+              <span class="recap-card-label">${typeLabel(cType)}</span>
               <h3 class="recap-card-title">${c.title}</h3>
               <p class="recap-card-desc">${c.description}</p>
             </div>
@@ -2082,9 +2773,9 @@ const UI = (() => {
     // On first render, build the full layout.
     // On subsequent ticks, update only the time text to avoid flicker.
     if (!document.getElementById('timer-display')) {
-      const s = State.get('structure');
-      const c = State.get('constraint');
-      const ch = State.get('chaos');
+      const s = State.localize(State.get('structure'));
+      const c = State.localize(State.get('constraint'));
+      const ch = State.localize(State.get('chaos'));
       const cType = State.get('constraintType');
 
       root.innerHTML = `
@@ -2094,20 +2785,21 @@ const UI = (() => {
               <span class="timer-time" id="timer-time">${mins}:${secs}</span>
               <span class="timer-label">${t('timer.label')}</span>
             </div>
+            <button class="btn-ritual btn-finish" id="btn-finish">${t('timer.finish_button')}</button>
             
             <div class="timer-constraints">
               <div class="timer-constraint">
-                <span class="timer-constraint-label">I. Structure</span>
+                <span class="timer-constraint-label">I. ${t('recap.constraint_structure')}</span>
                 <span class="timer-constraint-title">${s.title}</span>
                 <p class="timer-constraint-desc">${s.description}</p>
               </div>
               <div class="timer-constraint">
-                <span class="timer-constraint-label">II. ${cType.charAt(0).toUpperCase() + cType.slice(1)}</span>
+                <span class="timer-constraint-label">II. ${typeLabel(cType)}</span>
                 <span class="timer-constraint-title">${c.title}</span>
                 <p class="timer-constraint-desc">${c.description}</p>
               </div>
               <div class="timer-constraint">
-                <span class="timer-constraint-label">III. Chaos</span>
+                <span class="timer-constraint-label">III. ${t('recap.constraint_chaos_short')}</span>
                 <span class="timer-constraint-title">${ch.title}</span>
                 <p class="timer-constraint-desc">${ch.description}</p>
               </div>
@@ -2115,6 +2807,24 @@ const UI = (() => {
           </div>
         </div>
       `;
+
+      // Ending is final, so the button asks for a second click
+      const finish = document.getElementById('btn-finish');
+      let armed = false;
+      finish.addEventListener('click', () => {
+        if (armed) {
+          State.finishEarly();
+          return;
+        }
+        armed = true;
+        finish.textContent = t('timer.finish_confirm');
+        finish.classList.add('btn-chaos');
+        setTimeout(() => {
+          armed = false;
+          finish.textContent = t('timer.finish_button');
+          finish.classList.remove('btn-chaos');
+        }, 5000);
+      });
     } else {
       document.getElementById('timer-time').textContent = `${mins}:${secs}`;
     }
@@ -2132,7 +2842,7 @@ const UI = (() => {
           <h2 class="end-header">${t('end.header')}</h2>
 
           <div class="session-log" id="session-log">
-            <pre>${log}</pre>
+            <pre></pre>
           </div>
 
           <div class="friction-block">
@@ -2153,10 +2863,19 @@ const UI = (() => {
           <button class="btn-ritual" id="btn-download">${t('end.download_button')}</button>
           <button class="btn-ritual btn-secondary" id="btn-copy">${t('end.copy_button')}</button>
           <button class="btn-ritual btn-tertiary" id="btn-share">${t('end.share_button')}</button>
+          <button class="btn-ritual btn-secondary" id="btn-new">${t('end.new_button')}</button>
           <p class="action-feedback" id="action-feedback"></p>
         </div>
       </div>
     `;
+
+    // Set as text and properties: the note is free text typed by the player
+    document.querySelector('#session-log pre').textContent = log;
+    document.getElementById('note-input').value = State.get('session').note;
+    const rated = document.querySelector(`.friction-btn[data-value="${State.get('session').frictionRating}"]`);
+    if (rated) rated.classList.add('selected');
+
+    document.getElementById('btn-new').addEventListener('click', () => State.newRitual());
 
     // Friction scale event
     document.getElementById('friction-scale').addEventListener('click', (e) => {
@@ -2182,9 +2901,6 @@ const UI = (() => {
     document.getElementById('btn-download').addEventListener('click', () => {
       const currentLog = Log.generate(State.getState());
       const feedback = document.getElementById('action-feedback');
-
-      // Save session to history on download
-      State.saveSession();
 
       // Generate filename: songforge_YYYYMMDD_HHMM.txt
       const now = new Date();
@@ -2232,11 +2948,7 @@ const UI = (() => {
     document.getElementById('btn-share').addEventListener('click', () => {
       const feedback = document.getElementById('action-feedback');
       
-      const shareText = `I completed a Songforge session.
-
-60 minutes.
-Mandatory constraints.
-Forced export.
+      const shareText = `${t('end.share_text').replace('{duration}', Log.duration(State.getState()))}
 
 https://studiosalzani.github.io/songforge/`;
 
@@ -2292,8 +3004,32 @@ https://studiosalzani.github.io/songforge/`;
 
   // ─── Init ─────────────────────────────────────────────
 
+  function applyLang() {
+    const lang = State.get('lang');
+    document.documentElement.lang = lang;
+    document.title = t('app.page_title');
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+    });
+  }
+
   function init() {
     State.subscribe(render);
+    applyLang();
+
+    document.querySelector('.lang-switch').addEventListener('click', (e) => {
+      const btn = e.target.closest('.lang-btn');
+      if (!btn) return;
+      State.setLang(btn.dataset.lang);
+      applyLang();
+      clearRoot(); // the timer screen only rebuilds its text when empty
+      render(State.getState());
+    });
+
+    // Catch up at once when the player comes back to the tab
+    document.addEventListener('visibilitychange', State.syncTimer);
+    window.addEventListener('pageshow', State.syncTimer);
+
     // Trigger initial render
     render(State.getState());
   }
@@ -2318,6 +3054,12 @@ https://studiosalzani.github.io/songforge/`;
     State.setData('textures', loadInlineJSON('data-textures'));
     State.setData('chaos', loadInlineJSON('data-chaos'));
     State.setData('legendaryChaos', loadInlineJSON('data-legendaryChaos'));
+    
+    State.setCardsFr(loadInlineJSON('data-cards-fr'));
+    State.setIncompatible(loadInlineJSON('data-incompatible'));
+    State.initLang();
+    State.restore();
+    State.syncTimer();
     
     UI.init();
     
